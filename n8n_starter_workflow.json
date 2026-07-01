@@ -1,0 +1,114 @@
+{
+  "name": "Millis Call Logger - Elite Realty Starter",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "millis-call",
+        "responseMode": "onReceived",
+        "responseData": "allEntries",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0001-0001-0001-000000000001",
+      "name": "Millis Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "millis-call-webhook"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID_HERE",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ new Date().toLocaleDateString('en-IN') }}",
+            "Lead Name": "={{ $json.metadata?.lead_name ?? 'Unknown' }}",
+            "Phone": "={{ $json.phone_number ?? 'Unknown' }}",
+            "Property Interest": "={{ $json.metadata?.property_address ?? 'Not specified' }}",
+            "Call Duration (sec)": "={{ $json.duration ?? 0 }}",
+            "Status": "Contacted"
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-0002-0002-0002-000000000002",
+      "name": "Log Lead to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [480, 300],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "YOUR_AGENT_EMAIL@gmail.com",
+        "subject": "=New Lead Contacted: {{ $('Millis Webhook Trigger').item.json.metadata.lead_name }}",
+        "emailType": "text",
+        "message": "=Hi,\n\nA new lead just spoke with the AI agent Sarah.\n\n--- LEAD DETAILS ---\nName:              {{ $('Millis Webhook Trigger').item.json.metadata.lead_name }}\nPhone:             {{ $('Millis Webhook Trigger').item.json.phone_number }}\nProperty Interest: {{ $('Millis Webhook Trigger').item.json.metadata.property_address }}\nCall Duration:     {{ $('Millis Webhook Trigger').item.json.duration }} seconds\nDate & Time:       {{ new Date().toLocaleString('en-IN') }}\n\nThis lead has been automatically logged in your Google Sheet.\n\nLogin to Millis to review the full call transcript:\nhttps://app.millis.ai\n\n— Elite Realty AI System",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0003-0003-0003-000000000003",
+      "name": "Email Alert to Agent",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [720, 300],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Millis Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Log Lead to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Lead to Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Email Alert to Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": ""
+  }
+}

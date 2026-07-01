@@ -1,0 +1,169 @@
+
+  ---
+  Package 1 — Basic (₹15,000)
+
+  What the client gets:
+  Lead calls / fills form
+  → Millis AI agent calls them back instantly
+  → Agent introduces itself, asks about their needs
+  → Answers property questions from knowledge base
+  → Call ends — no booking, no follow-up automation
+
+  What you set up:
+  - Millis AI agent with custom name (e.g. "Priya from XYZ Realty")
+  - Upload their property listings as knowledge base
+  - Connect one phone number (Twilio/Telnyx)
+  - Basic system prompt with their branding
+
+  What the client does manually after:
+  - Check Millis call logs every day
+  - Manually call back interested leads
+  - Manually book appointments in their calendar
+
+  Best for: Small agents, 1–2 person offices, just want to stop missing calls
+
+  ---
+  Package 2 — Standard (₹25,000)
+
+  What the client gets:
+  Lead fills your website form (name, phone, property interest)
+  → Millis AI calls them within 60 seconds
+  → Agent qualifies them (budget, move-in date, preferences)
+  → Agent says "I'll book a viewing for you"
+  → n8n workflow fires automatically
+  → Google Calendar event created instantly
+  → Client sees the appointment in their calendar
+  → Lead gets a confirmation (optional SMS/email via n8n)
+
+  What you set up:
+  Everything in Basic PLUS:
+  - Branded lead capture form (index.html) on their website
+  - n8n workflow connecting Millis → Google Calendar
+  - book_appointment tool configured inside Millis
+  - Railway server hosting n8n (client pays $5/month)
+  - Test 3 real end-to-end calls before handover
+
+  What the client does manually after:
+  - Almost nothing — just show up to the booked appointments
+  - Occasionally check call logs
+
+  Best for: Mid-size agencies, 5–20 listings, want full automation
+
+  ---
+  Package 3 — Premium (₹45,000)
+
+  What the client gets:
+  Lead fills form OR calls direct number
+  → AI calls back in 60 seconds
+  → Full qualification conversation
+  → Books appointment → Google Calendar
+  → Lead gets WhatsApp confirmation message
+  → Agent sends summary of call to client's WhatsApp
+  → If lead doesn't pick up → AI retries 2 more times
+  → All leads logged in a Google Sheet automatically
+  → Weekly summary report emailed to client
+
+  What you set up:
+  Everything in Standard PLUS:
+  - WhatsApp notification to client after every call (via n8n + Twilio WhatsApp or WATI)
+  - WhatsApp confirmation to lead after booking
+  - Google Sheets CRM — every lead auto-logged with name, number, property interest, outcome
+  - Missed call retry logic (2 retries, 30 min apart)
+  - Custom branded agent voice and name
+  - 1 live training call with client (show them the dashboard)
+  - 30-day WhatsApp support from you
+
+  What the client does manually after:
+  - Literally nothing except attend the viewings
+  - Check Google Sheet weekly for lead pipeline
+
+  Best for: Established agencies, 20+ listings, want to look like a tech-forward company, willing to pay for full hands-off
+  automation
+
+  ---
+  Side-by-Side Summary
+
+  ┌────────────────────────┬────────────┬───────────────┬──────────────┐
+  │        Feature         │ Basic ₹15k │ Standard ₹25k │ Premium ₹45k │
+  ├────────────────────────┼────────────┼───────────────┼──────────────┤
+  │ AI voice agent         │ Yes        │ Yes           │ Yes          │
+  ├────────────────────────┼────────────┼───────────────┼──────────────┤
+  │ Custom knowledge base  │ Yes        │ Yes           │ Yes          │
+  ├────────────────────────┼────────────┼───────────────┼──────────────┤
+  │ Phone number setup     │ Yes        │ Yes           │ Yes          │
+  ├────────────────────────┼────────────┼───────────────┼──────────────┤
+  │ Lead capture form      │ No         │ Yes           │ Yes          │
+  ├────────────────────────┼────────────┼───────────────┼──────────────┤
+  │ Auto calendar booking  │ No         │ Yes           │ Yes          │
+  ├────────────────────────┼────────────┼───────────────┼──────────────┤
+  │ WhatsApp notifications │ No         │ No            │ Yes          │
+  ├────────────────────────┼────────────┼───────────────┼──────────────┤
+  │ Google Sheets CRM      │ No         │ No            │ Yes          │
+  ├────────────────────────┼────────────┼───────────────┼──────────────┤
+  │ Missed call retry      │ No         │ No            │ Yes          │
+  ├────────────────────────┼────────────┼───────────────┼──────────────┤
+  │ Training call          │ No         │ No            │ Yes          │
+  ├────────────────────────┼────────────┼───────────────┼──────────────┤
+  │ 30-day support         │ No         │ No            │ Yes          │
+  ├────────────────────────┼────────────┼───────────────┼──────────────┤
+  │ Client effort after    │ High       │ Low           │ Zero         │
+  └────────────────────────┴────────────┴───────────────┴──────────────┘
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+● n8n Official Cloud Pricing
+
+  ┌────────────┬─────────────┬─────────────┬──────────────────┬────────────────┐
+  │    Plan    │ Price (USD) │ Price (INR) │ Executions/month │    Best For    │
+  ├────────────┼─────────────┼─────────────┼──────────────────┼────────────────┤
+  │ Starter    │ $20/mo      │ ₹1,680      │ 2,500            │ 1 client setup │
+  ├────────────┼─────────────┼─────────────┼──────────────────┼────────────────┤
+  │ Pro        │ $50/mo      │ ₹4,200      │ 10,000           │ 5–10 clients   │
+  ├────────────┼─────────────┼─────────────┼──────────────────┼────────────────┤
+  │ Enterprise │ Custom      │ Custom      │ Unlimited        │ Agency scale   │
+  └────────────┴─────────────┴─────────────┴──────────────────┴────────────────┘
+
+  ---
+  Full Monthly Cost With n8n Official (Starter Plan)
+
+  ┌─────────────┬────────────────┬────────────────────┬──────────────────┐
+  │    Tool     │ Low (50 calls) │ Medium (150 calls) │ High (300 calls) │
+  ├─────────────┼────────────────┼────────────────────┼──────────────────┤
+  │ Millis AI   │ ₹672           │ ₹2,100             │ ₹4,200           │
+  ├─────────────┼────────────────┼────────────────────┼──────────────────┤
+  │ Twilio      │ ₹756           │ ₹1,680             │ ₹2,940           │
+  ├─────────────┼────────────────┼────────────────────┼──────────────────┤
+  │ n8n Starter │ ₹1,680         │ ₹1,680             │ ₹1,680           │
+  ├─────────────┼────────────────┼────────────────────┼──────────────────┤
+  │ TOTAL       │ ₹3,108/mo      │ ₹5,460/mo          │ ₹8,820/mo        │
+  └─────────────┴────────────────┴────────────────────┴──────────────────┘
+
+  ---
+  With Telnyx + n8n Official (Cheapest Combo)
+
+  ┌─────────────┬────────────────┬────────────────────┬──────────────────┐
+  │    Tool     │ Low (50 calls) │ Medium (150 calls) │ High (300 calls) │
+  ├─────────────┼────────────────┼────────────────────┼──────────────────┤
+  │ Millis AI   │ ₹672           │ ₹2,100             │ ₹4,200           │
+  ├─────────────┼────────────────┼────────────────────┼──────────────────┤
+  │ Telnyx      │ ₹420           │ ₹1,050             │ ₹2,100           │
+  ├─────────────┼────────────────┼────────────────────┼──────────────────┤
+  │ n8n Starter │ ₹1,680         │ ₹1,680             │ ₹1,680           │
+  ├─────────────┼────────────────┼────────────────────┼──────────────────┤
+  │ TOTAL       │ ₹2,772/mo      │ ₹4,830/mo          │ ₹7,980/mo        │
+  └─────────────┴────────────────┴────────────────────┴──────────────────┘

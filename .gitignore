@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+frontend/Residence Clone/node_modules/
+
+# Production builds
+dist/
+dist-ssr/
+.output/
+.vinxi/
+.tanstack/
+.nitro/
+.wrangler/
+.dev.vars
+
+# Logs
+*.log
+npm-debug.log*
+
+# System Files
+.DS_Store
+Thumbs.db

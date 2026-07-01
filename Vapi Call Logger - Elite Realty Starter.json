@@ -1,0 +1,188 @@
+{
+  "name": "Vapi Call Logger - Elite Realty Starter",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "vapi-call",
+        "options": {}
+      },
+      "id": "9df66494-1933-4cb4-af4a-caa2ddc46682",
+      "name": "Vapi Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        320,
+        288
+      ],
+      "webhookId": "vapi-call-webhook"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "11PHZ88g3azY3qzWX4xiHTCsGGwWGCcICZK0dVSOJ_Yw"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "= {{ new Date().toLocaleDateString('en-IN') }}",
+            " Lead Name": "={{ $json.body.message.call.assistantOverrides?.variableValues?.lead_name ?? $json.body.message.call.customer?.name ?? 'Unknown' }}",
+            " Phone": "={{ $json.body.message.call.customer?.number ?? 'Unknown' }}",
+            " Property Interest": "={{ $json.body.message.call.assistantOverrides?.variableValues?.property_address ?? 'Not specified' }}",
+            " Call Duration (sec)": "={{ $json.body.message.durationSeconds ?? 0 }}",
+            "Status": "Contacted"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": " Lead Name",
+              "displayName": " Lead Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": " Phone",
+              "displayName": " Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": " Property Interest",
+              "displayName": " Property Interest",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": " Call Duration (sec)",
+              "displayName": " Call Duration (sec)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "a32d56f0-164d-46bf-9a83-5c718fe63f32",
+      "name": "Log Lead to Google Sheets1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        560,
+        288
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ouClzaqfN61D1htb",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "thecrystalpiano@gmail.com",
+        "subject": "=New Lead Contacted: {{ $('Vapi Webhook Trigger').item.json.body.message.call.assistantOverrides?.variableValues?.lead_name ?? 'Unknown' }}",
+        "emailType": "text",
+        "message": "=Hi,\n\nA new lead just spoke with the AI agent Emma.\n\n--- LEAD DETAILS ---\nName:              {{ $('Vapi Webhook Trigger').item.json.body.message.call.assistantOverrides?.variableValues?.lead_name ?? $('Vapi Webhook Trigger').item.json.body.message.call.customer?.name ?? 'Unknown' }}\nPhone:             {{ $('Vapi Webhook Trigger').item.json.body.message.call.customer?.number ?? 'Unknown' }}\nProperty Interest: {{ $('Vapi Webhook Trigger').item.json.body.message.call.assistantOverrides?.variableValues?.property_address ?? 'Not specified' }}\nCall Duration:     {{ $('Vapi Webhook Trigger').item.json.body.message.durationSeconds ?? 0 }} seconds\nDate & Time:       {{ new Date().toLocaleString('en-IN') }}\n\nThis lead has been automatically logged in your Google Sheet.\n\nLogin to Vapi to review the full call transcript:\nhttps://dashboard.vapi.ai/logs\n\n— Elite Realty AI System",
+        "options": {}
+      },
+      "id": "5d18d01e-f316-4664-b857-436cd3cf8bf4",
+      "name": "Email Alert to Agent1",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [
+        800,
+        288
+      ],
+      "webhookId": "980b4beb-ba60-4933-9dff-9dca8b8463e1",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "i2JixUSUqiehyALg",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Vapi Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Log Lead to Google Sheets1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Lead to Google Sheets1": {
+      "main": [
+        [
+          {
+            "node": "Email Alert to Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f8d9ae42-6e8a-47f7-a9bd-dcbdce26eb52",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "631eda3ed2ad2e2bb906a2f001233c0fee3ef096cd19f1da0fe1a87d3eb471c0"
+  },
+  "id": "f1LrboPTHWQAeC5e",
+  "tags": []
+}
