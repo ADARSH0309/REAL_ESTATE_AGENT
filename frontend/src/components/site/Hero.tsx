@@ -29,7 +29,7 @@ export function Hero() {
       >
         <div className="max-w-5xl">
           <Reveal delay={0.4}>
-            <span className="eyebrow text-paper/80">Elite Realty Platinum — Est. 2014</span>
+            <span className="eyebrow text-paper/80">Platinum Arch — Est. 2014</span>
           </Reveal>
           <h1 className="display-xl mt-6 text-paper">
             <MaskReveal delay={0.55}>Curated spaces</MaskReveal>

@@ -26,7 +26,7 @@ export function Intro() {
           </h2>
           <Reveal delay={0.4} className="mt-12 max-w-xl text-base leading-relaxed text-ink/80">
             <p>
-              Elite Realty Platinum is a premier real estate consultancy operating across Delhi NCR and Miami since 2014. With over 2,400 successful residential and commercial transactions, we curate high-end residences shaped by clean design, strategic growth locations, and absolute legal protection.
+              Platinum Arch is a premier real estate consultancy operating across Delhi NCR and Miami since 2014. With over 2,400 successful residential and commercial transactions, we curate high-end residences shaped by clean design, strategic growth locations, and absolute legal protection.
             </p>
           </Reveal>
         </div>

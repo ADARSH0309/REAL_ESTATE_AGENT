@@ -177,7 +177,7 @@ export function Contact() {
           <div>
             <div className="eyebrow text-paper/60">Direct Line</div>
             <p className="mt-3 font-serif text-2xl">+91 (124) 4888-210</p>
-            <p className="mt-2 text-sm text-paper/70">sales@eliterealty.com</p>
+            <p className="mt-2 text-sm text-paper/70">sales@platinumarch.com</p>
           </div>
         </aside>
       </div>

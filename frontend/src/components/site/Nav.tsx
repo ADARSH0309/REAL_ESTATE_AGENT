@@ -32,7 +32,7 @@ export function Nav() {
       >
         <div className="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-5 md:px-12 md:py-7">
           <a href="#top" className="font-serif text-2xl tracking-tight md:text-3xl">
-            Elite Realty Platinum
+            Platinum Arch
           </a>
           <nav className="hidden items-center gap-10 md:flex">
             {links.map((l) => (
@@ -73,7 +73,7 @@ export function Nav() {
             className="fixed inset-0 z-[60] bg-paper md:hidden"
           >
             <div className="flex items-center justify-between px-6 py-5">
-              <span className="font-serif text-2xl">Elite Realty Platinum</span>
+              <span className="font-serif text-2xl">Platinum Arch</span>
               <button aria-label="Close" onClick={() => setOpen(false)} className="text-sm uppercase tracking-[0.22em]">
                 Close
               </button>

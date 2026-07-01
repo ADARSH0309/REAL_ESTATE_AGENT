@@ -13,13 +13,13 @@ import { Footer } from "@/components/site/Footer";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Elite Realty Platinum — Luxury Real Estate Delhi NCR & Miami" },
+      { title: "Platinum Arch — Luxury Real Estate Delhi NCR & Miami" },
       {
         name: "description",
         content:
-          "Elite Realty Platinum is a premier real estate consultancy. Explore RERA-registered luxury apartments, villas, and commercial properties with instant AI assistant callbacks.",
+          "Platinum Arch is a premier real estate consultancy. Explore RERA-registered luxury apartments, villas, and commercial properties with instant AI assistant callbacks.",
       },
-      { property: "og:title", content: "Elite Realty Platinum" },
+      { property: "og:title", content: "Platinum Arch" },
       { property: "og:description", content: "Premium Real Estate Consultancy in Delhi NCR & Miami." },
     ],
   }),
