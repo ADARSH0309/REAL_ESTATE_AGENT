@@ -39,13 +39,17 @@ export function Contact() {
     });
 
     try {
-      const response = await fetch("https://api.vapi.ai/call/phone", {
+      const response = await fetch("https://chuphun123.app.n8n.cloud/webhook/vapi-call", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": "Bearer 5be0e067-4893-430a-b3e2-c2e8fece7712",
         },
         body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          res: formData.res,
+          // Support structure for direct Vapi forwarding
           phoneNumberId: "3cdda61f-47d7-4790-9776-0b1638aae437",
           assistantId: "aec127e2-6879-47df-b9f1-dc2d724bfc4e",
           customer: {
@@ -62,13 +66,13 @@ export function Contact() {
       });
 
       if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        console.error("Vapi Error Data:", errorData);
-        throw new Error(errorData?.message || "Vapi API returned error status");
+        const errorText = await response.text().catch(() => "");
+        console.error("Webhook Error Data:", errorText);
+        throw new Error("Webhook returned error status");
       }
 
       setStatus({
-        message: "✅ Calling you now! Please check your phone.",
+        message: "✅ Callback request submitted! Please check your phone.",
         type: "success",
       });
       setFormData({ name: "", email: "", phone: "", res: "" });
